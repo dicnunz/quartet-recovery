@@ -1,25 +1,27 @@
 # Quartet Recovery
 
-Schubert, *Quartettsatz*, D. 703. Optical music recognition from eight scanned pages, with four-part synthesis and comparison to the OpenScore reference.
+Eight scanned pages of Schubert’s *Quartettsatz* in C minor, D. 703, became a four-part MusicXML score. The strict pitch-and-onset F1 score was **47.04%**. The synthesized recording keeps the recognition errors audible.
 
-[Explore recorded results](https://dicnunz.github.io/demos/quartet-recovery/)
+[Listen and browse the score](https://dicnunz.github.io/demos/quartet-recovery/) · [Scan](data/scan.pdf) · [MusicXML](results/prediction.musicxml) · [MP3](results/performance.mp3)
 
-[Video](demo/clara.mp4) · [Audio](results/performance.mp3) · [MusicXML](results/prediction.musicxml) · [Scan](data/scan.pdf)
+[![Schubert’s Quartettsatz, original scanned score](demo/poster.png)](demo/clara.mp4)
 
-![Schubert, Quartettsatz: source score](demo/poster.png)
+## What matched
 
-The transcription is uncorrected. Missing measures, rhythm errors and invalid ties remain. The prediction was [frozen](results/freeze.json) before the reference was downloaded; no reference notes enter the audio.
+The [Audiveris transcription](results/freeze.json) was frozen before the [OpenScore reference](https://github.com/OpenScore/StringQuartets) was downloaded. Of 4,453 predicted note segments, 2,071 matched a reference note by staff, measure index, pitch and onset. Requiring the duration to match reduced that count to 1,874.
 
-| Comparison | Pitch + onset F1 | Pitch + onset + duration F1 |
+| Comparison | Pitch and onset F1 | Also matching duration |
 | --- | ---: | ---: |
-| Staff and measure index | 47.04% | 42.57% |
-| Reference-assisted measure alignment | 87.20% | 81.73% |
+| [Strict measure index](results/metrics.json) | 47.04% | 42.57% |
+| [Reference-assisted alignment](results/aligned-diagnostic.json) | 87.20% | 81.73% |
 
-4,453 predicted note segments; 4,352 reference notes. The second comparison is an alignment diagnostic. Both retain all notes in their denominators.
+A missing measure can shift every later comparison. The second row diagnoses that effect by using the reference to pair measures. Repeated or similar passages can be paired incorrectly. Both comparisons count all 4,453 predicted and 4,352 reference segments.
 
-## Inspect locally
+## Listen offline
 
-Open [web/index.html](web/index.html) in a browser; no installation is needed. To check the saved assets and controls:
+Open [web/index.html](web/index.html) directly in a browser. Verovio laid the recovered score out over 72 pages. Turning those pages leaves playback untouched. The recording uses only the frozen prediction, with missing measures, rhythm errors and malformed ties.
+
+To check the score files, MP3, metrics and page controls, use Python and Node.js.
 
 ```sh
 python3 scripts/verify_web.py
@@ -28,7 +30,7 @@ node tests/web_controls.cjs
 
 ## Reproduce
 
-Linux x86-64; Python 3, Java compiler modules, GCC, `dpkg-deb`, Poppler, FFmpeg; 8 GB RAM. Clone with Git to retain the prediction-freeze history.
+The full pipeline uses Linux x86-64, Python 3, Java compiler modules, GCC, `dpkg-deb`, Poppler, FFmpeg and 8 GB of RAM. Clone with Git to retain the prediction-freeze history.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -39,6 +41,4 @@ python scripts/video.py
 python scripts/verify.py
 ```
 
-[Recognition, evaluation and playback method](docs/method.md) · [Sources and licenses](PROVENANCE.md) · [Presentation sources](docs/design.md)
-
-Original code: [MIT](LICENSE). Source data and dependencies retain their respective licenses.
+The [method](docs/method.md) covers recognition, scoring, engraving and playback. See the [source and license notes](PROVENANCE.md) for the scan, OpenScore annotations, Audiveris, Verovio and the soundfont. Original code uses the [MIT license](LICENSE).

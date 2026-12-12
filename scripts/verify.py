@@ -1,4 +1,8 @@
 """Validate provenance, playback alignment, signal and the complete film."""
+
+if not __debug__:
+    raise SystemExit("Verification requires assertions. Run Python without -O, -OO or PYTHONOPTIMIZE.")
+
 from pathlib import Path
 import json,hashlib,subprocess,collections,tempfile
 from fractions import Fraction
